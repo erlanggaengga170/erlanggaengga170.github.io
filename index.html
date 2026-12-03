@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khasyful Azhim — Software Engineer & AI Code Evaluator</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; }
+    code, pre { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .code-scroll::-webkit-scrollbar { height: 6px; width: 6px; }
+    .code-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased selection:bg-emerald-500/20 selection:text-emerald-400">
+  <header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-slate-50/90 dark:bg-slate-950/90 backdrop-blur">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <button id="navLogoBtn" type="button" class="flex items-center gap-2.5 text-left group">
+        <span class="w-8 h-8 rounded-lg bg-emerald-600 text-white font-mono font-bold text-sm flex items-center justify-center shadow-sm group-hover:bg-emerald-500 transition">KA</span>
+        <span class="font-semibold tracking-tight text-sm sm:text-base">Khasyful Azhim</span>
+      </button>
+
+      <nav class="flex items-center gap-1.5 sm:gap-2">
+        <button id="tabPortfolioBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-emerald-600 text-white transition">Portfolio</button>
+        <button id="tabEvalBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition">LLM Eval Sample</button>
+        <a href="https://github.com/erlanggaengga170" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition">
+          <i data-lucide="github" class="w-4 h-4"></i> GitHub
+        </a>
+        <button id="themeToggleBtn" type="button" aria-label="Toggle theme" class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-emerald-600 text-white text-sm font-medium shadow-lg">
+    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+    <span id="toastText">Copied</span>
+  </div>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <section id="viewPortfolio" class="space-y-12">
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-6 sm:p-10 shadow-sm">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 mb-5">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          Available for Remote AI Code Training &amp; Software Engineering
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
+          Software Engineer, AI Automation Builder &amp; LLM Code Evaluator.
+        </h1>
+        <p class="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed">
+          I build automated AI media pipelines, OpenAI-compatible API gateways, containerized Linux tooling, and deterministic test suites. Focused on code quality, edge-case debugging, and rubric-driven evaluation for frontier AI labs.
+        </p>
+
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <button id="heroJumpProjectsBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold transition">
+            <i data-lucide="folder-git-2" class="w-4 h-4"></i> Explore Projects
+          </button>
+          <button id="heroOpenEvalBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-semibold transition">
+            <i data-lucide="scale" class="w-4 h-4"></i> View LLM Eval Sample
+          </button>
+          <a href="https://github.com/erlanggaengga170/llm-code-verifier-lab" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-sm font-semibold transition">
+            <i data-lucide="github" class="w-4 h-4"></i> Verifier Repo
+          </a>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800 grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div>
+            <div class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Primary Stack</div>
+            <div class="mt-1 font-semibold text-sm">Python, TypeScript, Linux</div>
+          </div>
+          <div>
+            <div class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">AI Focus</div>
+            <div class="mt-1 font-semibold text-sm">RLHF, Evals, Verifiers</div>
+          </div>
+          <div>
+            <div class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Infrastructure</div>
+            <div class="mt-1 font-semibold text-sm">Docker, VPS, Headless CDP</div>
+          </div>
+          <div>
+            <div class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Location &amp; TZ</div>
+            <div class="mt-1 font-semibold text-sm">Indonesia (UTC+7)</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-xl font-bold tracking-tight">Core Engineering Capabilities</h2>
+          <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Production-tested</span>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-5">
+            <div class="w-9 h-9 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-3"><i data-lucide="terminal" class="w-5 h-5"></i></div>
+            <h3 class="font-semibold text-sm sm:text-base">Python, Testing &amp; Verifiers</h3>
+            <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Deterministic <code class="text-xs bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded">pytest</code> suites, clock-injected unit tests, Dockerized sandboxes, and automated bug reproduction.</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-5">
+            <div class="w-9 h-9 rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400 flex items-center justify-center mb-3"><i data-lucide="cpu" class="w-5 h-5"></i></div>
+            <h3 class="font-semibold text-sm sm:text-base">AI Workflows &amp; API Routing</h3>
+            <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Multi-model LLM routing gateways, structured prompt pipelines, programmatic Remotion rendering, and dataset preprocessing.</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-5">
+            <div class="w-9 h-9 rounded-lg bg-violet-500/10 text-violet-600 dark:text-violet-400 flex items-center justify-center mb-3"><i data-lucide="file-check-2" class="w-5 h-5"></i></div>
+            <h3 class="font-semibold text-sm sm:text-base">LLM Code Review &amp; RLHF</h3>
+            <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Side-by-side response ranking, subtle bug detection, complexity auditing, and concise English technical rubrics.</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="projectsSection">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <h2 class="text-xl font-bold tracking-tight">Featured Engineering Projects</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">Filter by focus area or inspect architecture details.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button data-filter="all" type="button" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-600 text-white">All (4)</button>
+            <button data-filter="ai" type="button" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">AI &amp; LLM</button>
+            <button data-filter="infra" type="button" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Linux &amp; Infra</button>
+            <button data-filter="testing" type="button" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Testing &amp; Verifiers</button>
+          </div>
+        </div>
+        <div id="projectsGrid" class="grid md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div>
+          <h2 class="text-lg font-bold">Ready for Technical Screening &amp; AI Training Projects</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-xl">Clean GitHub repositories, reproducible Docker environments, and clear written English evaluations.</p>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <button id="copyEmailBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-semibold hover:opacity-90 transition">
+            <i data-lucide="mail" class="w-4 h-4"></i> kazhim073@gmail.com
+          </button>
+          <a href="https://github.com/erlanggaengga170" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            <i data-lucide="github" class="w-4 h-4"></i> github.com/erlanggaengga170
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="viewEval" class="hidden space-y-6">
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/70 p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400">RLHF &amp; Code Rubric Portfolio Piece</span>
+            <h2 class="text-2xl font-bold mt-1">Side-by-Side LLM Code Evaluation Sample</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Demonstrates how I evaluate model outputs on correctness, edge-case safety, and algorithmic efficiency.</p>
+          </div>
+          <div class="flex gap-1.5">
+            <button id="evalCase1Btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-600 text-white">Case 1: Python Dedupe</button>
+            <button id="evalCase2Btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Case 2: Rate Limiter</button>
+          </div>
+        </div>
+
+        <div class="mt-6 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-4">
+          <div class="text-xs font-mono uppercase text-slate-500 mb-1">User Prompt</div>
+          <p id="evalPromptText" class="text-sm font-medium text-slate-800 dark:text-slate-200"></p>
+        </div>
+
+        <div class="mt-4 grid md:grid-cols-2 gap-4">
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 overflow-hidden">
+            <div class="px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+              <span class="text-xs font-mono font-semibold">Model A Output</span>
+              <span id="evalBadgeA" class="text-xs px-2 py-0.5 rounded-full font-medium"></span>
+            </div>
+            <pre class="p-4 text-xs overflow-x-auto code-scroll text-slate-800 dark:text-slate-200"><code id="evalCodeA"></code></pre>
+          </div>
+          <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 overflow-hidden">
+            <div class="px-4 py-2.5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+              <span class="text-xs font-mono font-semibold">Model B Output</span>
+              <span id="evalBadgeB" class="text-xs px-2 py-0.5 rounded-full font-medium"></span>
+            </div>
+            <pre class="p-4 text-xs overflow-x-auto code-scroll text-slate-800 dark:text-slate-200"><code id="evalCodeB"></code></pre>
+          </div>
+        </div>
+
+        <div class="mt-5 rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-5">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <div class="flex items-center gap-2 font-semibold text-sm text-emerald-700 dark:text-emerald-400">
+              <i data-lucide="award" class="w-4 h-4"></i>
+              <span id="evalVerdictTitle"></span>
+            </div>
+          </div>
+          <p id="evalJustification" class="text-sm text-slate-700 dark:text-slate-300 leading-relaxed"></p>
+          <div id="evalRubricPills" class="mt-4 flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+    <div class="w-full max-w-xl rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span id="modalCategory" class="text-xs font-mono uppercase tracking-wider text-emerald-600 dark:text-emerald-400"></span>
+          <h3 id="modalTitle" class="text-xl font-bold mt-1"></h3>
+        </div>
+        <button id="closeModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <p id="modalDesc" class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+      <div class="mt-4">
+        <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Engineering Highlights</div>
+        <ul id="modalHighlights" class="space-y-1.5 text-sm text-slate-700 dark:text-slate-300 list-disc pl-5"></ul>
+      </div>
+      <div id="modalTags" class="mt-5 flex flex-wrap gap-1.5"></div>
+      <div class="mt-6 pt-4 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-2">
+        <a id="modalRepoLink" href="https://github.com/erlanggaengga170" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">View on GitHub</a>
+        <button id="modalDoneBtn" type="button" class="px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-6 mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <span>© 2026 Khasyful Azhim. Hosted on GitHub Pages.</span>
+      <span class="font-mono">Python · TypeScript · Docker · LLM Evals</span>
+    </div>
+  </footer>
+
+  <script>
+    const PROJECTS = [
+      {
+        id: 'llm-verifier-lab',
+        title: 'LLM Code Verifier Lab',
+        category: 'Testing & Verifiers',
+        filter: 'testing',
+        repoUrl: 'https://github.com/erlanggaengga170/llm-code-verifier-lab',
+        summary: 'Containerized Python benchmark & deterministic pytest verifier suite designed for evaluating AI-generated code and catching subtle edge cases.',
+        highlights: [
+          'Clock-injected sliding-window RateLimiter eliminating flaky time.sleep() tests',
+          'Full pytest edge-case coverage (boundary windows, bursts, monotonic clocks)',
+          'GitHub Actions CI workflow + Dockerized sandbox execution ready out of the box'
+        ],
+        tags: ['Python', 'pytest', 'Docker', 'GitHub Actions', 'RL Evals']
+      },
+      {
+        id: 'kzrouter-gateway',
+        title: 'KZrouter — Unified LLM API Gateway',
+        category: 'AI & LLM',
+        filter: 'ai',
+        repoUrl: 'https://github.com/erlanggaengga170',
+        summary: 'OpenAI-compatible /v1 model routing layer engineered for multi-provider fallback, latency control, and structured prompt orchestration.',
+        highlights: [
+          'Unified OpenAI-compatible interface abstracting multiple upstream LLM providers',
+          'Graceful error handling, rate-limit backoff, and cost-aware model routing',
+          'Built to power automated content generation and coding agent pipelines'
+        ],
+        tags: ['API Gateway', 'OpenAI Spec', 'Node.js / Python', 'LLM Routing']
+      },
+      {
+        id: 'ai-doc-studio',
+        title: 'Editorial Motion Studio (AI Doc Pipeline)',
+        category: 'AI & LLM',
+        filter: 'ai',
+        repoUrl: 'https://github.com/erlanggaengga170',
+        summary: 'Automated 60-second vertical Finance & Tech documentary pipeline combining LLM script synthesis, asset orchestration, and Remotion rendering.',
+        highlights: [
+          'End-to-end automated workflow from structured research to 9:16 video output',
+          'Programmatic React/Remotion motion templates with strict timing sync',
+          'Modular prompt engineering and deterministic asset validation'
+        ],
+        tags: ['Remotion', 'TypeScript', 'Gemini API', 'Automation']
+      },
+      {
+        id: 'linux-automation-stack',
+        title: 'Headless Browser & Linux Automation Stack',
+        category: 'Linux & Infra',
+        filter: 'infra',
+        repoUrl: 'https://github.com/erlanggaengga170',
+        summary: '24/7 Linux automation infrastructure for Chrome CDP orchestration, Tailscale mesh networking, and cloud GPU dataset preprocessing.',
+        highlights: [
+          'Automated headless browser control over Chrome DevTools Protocol (CDP)',
+          'Secure private networking via Tailscale across mobile, VPS, and cloud VMs',
+          'Reproducible bash/Python preprocessing scripts for AI training datasets'
+        ],
+        tags: ['Linux', 'Chrome CDP', 'Tailscale', 'Bash', 'Data Prep']
+      }
+    ];
+
+    const EVAL_CASES = {
+      case1: {
+        prompt: 'Write a Python function dedupe_keep_order(items) that removes duplicate elements from a list while preserving the original order. It should handle unhashable items like dicts.',
+        badgeA: { text: 'Fails Edge Cases', cls: 'bg-rose-500/15 text-rose-600 dark:text-rose-400' },
+        badgeB: { text: 'Winner (Passes All)', cls: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' },
+        codeA: `def dedupe_keep_order(items):\n    return list(dict.fromkeys(items))`,
+        codeB: `def dedupe_keep_order(items):\n    seen_hashable = set()\n    seen_unhashable = []\n    result = []\n    for item in items:\n        try:\n            if item not in seen_hashable:\n                seen_hashable.add(item)\n                result.append(item)\n        except TypeError:\n            if item not in seen_unhashable:\n                seen_unhashable.append(item)\n                result.append(item)\n    return result`,
+        verdict: 'Verdict: Model B is significantly better (5/5 vs 2/5)',
+        justification: 'Model B satisfies every explicit constraint, including unhashable elements such as dicts and nested lists. Model A raises TypeError: unhashable type: "dict" because dict.fromkeys() requires hashable keys. Model B keeps O(1) average lookup for hashable values via a set while falling back safely to list membership checks for unhashable items, without mutating the input list.',
+        rubric: ['Constraint Adherence: Pass', 'Edge-Case Safety: Pass', 'Complexity: O(n) avg for hashables', 'Input Immutability: Preserved']
+      },
+      case2: {
+        prompt: 'Fix a sliding-window RateLimiter in Python so expired timestamps are pruned accurately, avoid wall-clock jumps, and make it deterministically unit-testable without time.sleep().',
+        badgeA: { text: 'Wall-Clock Bug + Flaky Tests', cls: 'bg-rose-500/15 text-rose-600 dark:text-rose-400' },
+        badgeB: { text: 'Winner (Deterministic)', cls: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' },
+        codeA: `import time\n\nclass RateLimiter:\n    def __init__(self, max_calls, window_sec):\n        self.max_calls = max_calls\n        self.window_sec = window_sec\n        self.calls = []\n\n    def allow(self):\n        now = time.time()\n        self.calls = [t for t in self.calls if now - t < self.window_sec]\n        if len(self.calls) < self.max_calls:\n            self.calls.append(now)\n            return True\n        return False`,
+        codeB: `from collections import deque\nimport time\nfrom typing import Callable\n\nclass RateLimiter:\n    def __init__(self, max_calls: int, window_sec: float, clock: Callable[[], float] = time.monotonic):\n        if max_calls <= 0 or window_sec <= 0:\n            raise ValueError("max_calls and window_sec must be positive")\n        self.max_calls = max_calls\n        self.window_sec = window_sec\n        self._clock = clock\n        self._calls: deque[float] = deque()\n\n    def allow(self) -> bool:\n        now = self._clock()\n        while self._calls and (now - self._calls[0]) >= self.window_sec:\n            self._calls.popleft()\n        if len(self._calls) < self.max_calls:\n            self._calls.append(now)\n            return True\n        return False`,
+        verdict: 'Verdict: Model B is significantly better (5/5 vs 3/5)',
+        justification: 'Model B uses time.monotonic() by default to prevent NTP wall-clock jumps, supports dependency injection via the clock parameter for instant deterministic pytest verification, validates invalid constructor arguments, and uses collections.deque for O(1) amortized eviction from the left instead of rebuilding the entire list on every call.',
+        rubric: ['Monotonic Clock: Pass', 'Deterministic Testing: Pass', 'Input Validation: Pass', 'O(1) Amortized Pruning: Pass']
+      }
+    };
+
+    let currentFilter = 'all';
+    let currentEval = 'case1';
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      t.classList.remove('hidden');
+      t.classList.add('flex');
+      setTimeout(() => { t.classList.add('hidden'); t.classList.remove('flex'); }, 2000);
+    }
+
+    function switchTab(tab) {
+      document.getElementById('viewPortfolio').classList.toggle('hidden', tab !== 'portfolio');
+      document.getElementById('viewEval').classList.toggle('hidden', tab !== 'eval');
+      document.getElementById('tabPortfolioBtn').className = tab === 'portfolio'
+        ? 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-emerald-600 text-white transition'
+        : 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition';
+      document.getElementById('tabEvalBtn').className = tab === 'eval'
+        ? 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-emerald-600 text-white transition'
+        : 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 transition';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById('projectsGrid');
+      const items = currentFilter === 'all' ? PROJECTS : PROJECTS.filter(p => p.filter === currentFilter);
+      grid.innerHTML = items.map(p => `
+        <article class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-5 flex flex-col justify-between hover:border-emerald-500/50 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-mono text-emerald-600 dark:text-emerald-400">${p.category}</span>
+              <button data-open-project="${p.id}" type="button" class="text-xs font-medium text-slate-500 hover:text-emerald-500 inline-flex items-center gap-1">
+                Details <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+            <h3 class="mt-2 font-bold text-base">${p.title}</h3>
+            <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${p.summary}</p>
+          </div>
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            ${p.tags.map(t => `<span class="px-2 py-0.5 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${t}</span>`).join('')}
+          </div>
+        </article>
+      `).join('');
+      grid.querySelectorAll('[data-open-project]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = PROJECTS.find(x => x.id === btn.getAttribute('data-open-project'));
+          if (!p) return;
+          document.getElementById('modalCategory').textContent = p.category;
+          document.getElementById('modalTitle').textContent = p.title;
+          document.getElementById('modalDesc').textContent = p.summary;
+          document.getElementById('modalHighlights').innerHTML = p.highlights.map(h => `<li>${h}</li>`).join('');
+          document.getElementById('modalTags').innerHTML = p.tags.map(t => `<span class="px-2 py-0.5 rounded-md text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${t}</span>`).join('');
+          document.getElementById('modalRepoLink').href = p.repoUrl;
+          document.getElementById('projectModal').classList.remove('hidden');
+          document.getElementById('projectModal').classList.add('flex');
+        });
+      });
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function renderEval() {
+      const d = EVAL_CASES[currentEval];
+      document.getElementById('evalPromptText').textContent = d.prompt;
+      document.getElementById('evalCodeA').textContent = d.codeA;
+      document.getElementById('evalCodeB').textContent = d.codeB;
+      document.getElementById('evalBadgeA').textContent = d.badgeA.text;
+      document.getElementById('evalBadgeA').className = `text-xs px-2 py-0.5 rounded-full font-medium ${d.badgeA.cls}`;
+      document.getElementById('evalBadgeB').textContent = d.badgeB.text;
+      document.getElementById('evalBadgeB').className = `text-xs px-2 py-0.5 rounded-full font-medium ${d.badgeB.cls}`;
+      document.getElementById('evalVerdictTitle').textContent = d.verdict;
+      document.getElementById('evalJustification').textContent = d.justification;
+      document.getElementById('evalRubricPills').innerHTML = d.rubric.map(r =>
+        `<span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-white dark:bg-slate-900 border border-emerald-500/20 text-slate-700 dark:text-slate-200">${r}</span>`
+      ).join('');
+      document.getElementById('evalCase1Btn').className = currentEval === 'case1'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-600 text-white'
+        : 'px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+      document.getElementById('evalCase2Btn').className = currentEval === 'case2'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-600 text-white'
+        : 'px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+    }
+
+    document.getElementById('navLogoBtn').addEventListener('click', () => switchTab('portfolio'));
+    document.getElementById('tabPortfolioBtn').addEventListener('click', () => switchTab('portfolio'));
+    document.getElementById('tabEvalBtn').addEventListener('click', () => switchTab('eval'));
+    document.getElementById('heroOpenEvalBtn').addEventListener('click', () => switchTab('eval'));
+    document.getElementById('heroJumpProjectsBtn').addEventListener('click', () => document.getElementById('projectsSection').scrollIntoView({ behavior: 'smooth' }));
+    document.getElementById('themeToggleBtn').addEventListener('click', () => document.documentElement.classList.toggle('dark'));
+    document.getElementById('evalCase1Btn').addEventListener('click', () => { currentEval = 'case1'; renderEval(); });
+    document.getElementById('evalCase2Btn').addEventListener('click', () => { currentEval = 'case2'; renderEval(); });
+    document.getElementById('copyEmailBtn').addEventListener('click', () => {
+      if (navigator.clipboard) navigator.clipboard.writeText('kazhim073@gmail.com');
+      showToast('Email copied: kazhim073@gmail.com');
+    });
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.getAttribute('data-filter');
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.className = b.getAttribute('data-filter') === currentFilter
+            ? 'filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-600 text-white'
+            : 'filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+        });
+        renderProjects();
+      });
+    });
+    const closeModal = () => { document.getElementById('projectModal').classList.add('hidden'); document.getElementById('projectModal').classList.remove('flex'); };
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    document.getElementById('modalDoneBtn').addEventListener('click', closeModal);
+    document.getElementById('projectModal').addEventListener('click', e => { if (e.target.id === 'projectModal') closeModal(); });
+
+    renderProjects();
+    renderEval();
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
